@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EIMS - Set up your authenticator</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <div class="split-shell">
+    <aside class="brand-pane" id="brandPane"></aside>
+    <main class="form-pane">
+      <div class="form-box">
+        <h2 class="form-title">Set up your authenticator</h2>
+        <p class="form-sub">Scan this with an authenticator app on your phone.</p>
+
+        <div class="qr-layout">
+          <div class="qr-frame" id="qrBox">
+            <span style="font-size:12px;font-weight:700;">DEMO QR</span>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:700;">Can't scan it?</div>
+            <div style="font-size:12px;color:var(--muted);">Type this key instead.</div>
+            <div class="manual-key" id="manualKey">DEMO DEMO<br/>DEMO DEMO</div>
+          </div>
+        </div>
+
+        <form id="mfaSetupForm">
+          <div class="field">
+            <label>Code from the app</label>
+            <div class="otp-row">
+              <input class="otp-box" maxlength="1" inputmode="numeric" />
+              <input class="otp-box" maxlength="1" inputmode="numeric" />
+              <input class="otp-box" maxlength="1" inputmode="numeric" />
+              <input class="otp-box" maxlength="1" inputmode="numeric" />
+              <input class="otp-box" maxlength="1" inputmode="numeric" />
+              <input class="otp-box" maxlength="1" inputmode="numeric" />
+            </div>
+          </div>
+          <button class="btn-primary" type="submit">Turn on</button>
+        </form>
+
+        <p class="helper-note">Next, you will get 10 recovery codes to keep somewhere safe.</p>
+        <p id="statusMsg" class="msg-err"></p>
+        <div id="recoveryBox"></div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

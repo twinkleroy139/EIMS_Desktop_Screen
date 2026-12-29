@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EIMS - Activate Account</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <div class="split-shell">
+    <aside class="brand-pane" id="brandPane"></aside>
+    <main class="form-pane">
+      <div class="form-box">
+        <h2 class="form-title" id="welcomeTitle">Welcome, Sofia</h2>
+        <p class="form-sub" id="inviteSub">Samir Khan created an account for you. Choose a password to start using it.</p>
+        <form id="activateForm">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" value="sofia.marchetti@example.com" readonly />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" required />
+          </div>
+          <div class="field">
+            <label for="repeatPassword">Repeat password</label>
+            <input id="repeatPassword" type="password" placeholder="Type it again" required />
+          </div>
+          <ul class="checklist">
+            <li id="chkLen">✓ At least 12 characters</li>
+            <li id="chkCommon">✓ Not a commonly used password</li>
+            <li id="chkMatch">– Both entries match</li>
+          </ul>
+          <button class="btn-primary" type="submit">Continue to authenticator setup</button>
+        </form>
+        <p id="statusMsg" class="msg-err"></p>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

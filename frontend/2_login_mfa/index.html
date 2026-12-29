@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EIMS - Confirm it's you</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <div class="split-shell">
+    <aside class="brand-pane" id="brandPane"></aside>
+    <main class="form-pane">
+      <div class="form-box">
+        <h2 class="form-title">Confirm it's you</h2>
+        <p class="form-sub" id="mfaSub">Enter the 6-digit code from your authenticator app.</p>
+        <form id="mfaForm">
+          <div class="otp-row" id="otpRow">
+            <input class="otp-box" maxlength="1" inputmode="numeric" />
+            <input class="otp-box" maxlength="1" inputmode="numeric" />
+            <input class="otp-box" maxlength="1" inputmode="numeric" />
+            <input class="otp-box" maxlength="1" inputmode="numeric" />
+            <input class="otp-box" maxlength="1" inputmode="numeric" />
+            <input class="otp-box" maxlength="1" inputmode="numeric" />
+          </div>
+          <button class="btn-primary" type="submit">Sign in</button>
+        </form>
+        <div>
+          <button class="link-btn" id="toggleRecovery" type="button">Use a recovery code instead</button>
+        </div>
+        <div>
+          <a class="link-btn" href="../1_login_password/index.html">Sign in as someone else</a>
+        </div>
+        <p id="statusMsg" class="msg-err"></p>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
