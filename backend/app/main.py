@@ -8,6 +8,7 @@ from app.routers import (
     reset_password,
     activate_account,
     mfa_setup,
+    register,
 )
 
 app = FastAPI(title="EIMS Auth Service", version="1.0.0")
@@ -33,3 +34,4 @@ app.include_router(forgot_password.router)
 app.include_router(reset_password.router)
 app.include_router(activate_account.router)
 app.include_router(mfa_setup.router)
+app.include_router(register.router)

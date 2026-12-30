@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EIMS - Register Account</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <div class="split-shell">
+    <aside class="brand-pane" id="brandPane"></aside>
+    <main class="form-pane">
+      <div class="form-box">
+        <div id="stepRegister">
+          <h2 class="form-title">Create account</h2>
+          <p class="form-sub">Register with your email and verify it to sign in.</p>
+          <form id="registerForm">
+            <div class="field">
+              <label for="fullName">Full name</label>
+              <input id="fullName" type="text" placeholder="Amelia Hart" required />
+            </div>
+            <div class="field">
+              <label for="email">Email (Gmail / Work)</label>
+              <input id="email" type="email" placeholder="yourname@gmail.com" required />
+            </div>
+            <div class="field">
+              <label for="employeeCode">Employee code (optional)</label>
+              <input id="employeeCode" type="text" placeholder="EMP-1002" />
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" type="password" required />
+            </div>
+            <div class="field">
+              <label for="repeatPassword">Repeat password</label>
+              <input id="repeatPassword" type="password" required />
+            </div>
+            <ul class="checklist">
+              <li id="chkLen">✓ At least 12 characters</li>
+              <li id="chkCommon">✓ Not a commonly used password</li>
+              <li id="chkMatch">– Both entries match</li>
+            </ul>
+            <button class="btn-primary" type="submit">Send verification code</button>
+          </form>
+          <a class="link-btn" href="../1_login_password/index.html">Already have an account? Sign in</a>
+        </div>
+
+        <div id="stepVerify" style="display:none;">
+          <h2 class="form-title">Verify your email</h2>
+          <p class="form-sub" id="verifySub">Enter the 6-digit code sent to your email.</p>
+          <form id="verifyForm">
+            <div class="otp-row" id="otpRow">
+              <input class="otp-box" maxlength="1" inputmode="numeric" />
+              <input class="otp-box" maxlength="1" inputmode="numeric" />
+              <input class="otp-box" maxlength="1" inputmode="numeric" />
+              <input class="otp-box" maxlength="1" inputmode="numeric" />
+              <input class="otp-box" maxlength="1" inputmode="numeric" />
+              <input class="otp-box" maxlength="1" inputmode="numeric" />
+            </div>
+            <button class="btn-primary" type="submit">Verify &amp; go to sign in</button>
+          </form>
+          <button class="link-btn" id="backRegister" type="button">Change email or details</button>
+        </div>
+
+        <p id="statusMsg" class="msg-err"></p>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
