@@ -101,6 +101,9 @@ def register_start(req: RegisterStartRequest):
         }
     )
 
+    if settings.php_relay_url and not any(
+    host in settings.php_relay_url for host in ("localhost", "127.0.0.1")
+):
     try:
         _send_verification_via_php(
             {
@@ -111,7 +114,7 @@ def register_start(req: RegisterStartRequest):
             }
         )
     except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Failed to send verification email: {exc}")
+        print(f"[WARN] Verification email relay skipped/failed: {exc}")
 
     return {
         "ok": True,
