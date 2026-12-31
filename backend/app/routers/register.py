@@ -102,19 +102,19 @@ def register_start(req: RegisterStartRequest):
     )
 
     if settings.php_relay_url and not any(
-    host in settings.php_relay_url for host in ("localhost", "127.0.0.1")
-):
-    try:
-        _send_verification_via_php(
-            {
-                "type": "email_verification",
-                "to_email": email_norm,
-                "otp_code": otp_code,
-                "expires_minutes": 15,
-            }
-        )
-    except Exception as exc:
-        print(f"[WARN] Verification email relay skipped/failed: {exc}")
+        host in settings.php_relay_url for host in ("localhost", "127.0.0.1")
+    ):
+        try:
+            _send_verification_via_php(
+                {
+                    "type": "email_verification",
+                    "to_email": email_norm,
+                    "otp_code": otp_code,
+                    "expires_minutes": 15,
+                }
+            )
+        except Exception as exc:
+            print(f"[WARN] Verification email relay skipped/failed: {exc}")
 
     return {
         "ok": True,
