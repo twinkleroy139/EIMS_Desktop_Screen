@@ -23,20 +23,12 @@ services:
 
   - type: web
     name: eims-php-relay
-    runtime: php
-    rootDir: php_bridge/public
-    buildCommand: echo "PHP relay ready"
-    startCommand: php -S 0.0.0.0:$PORT
+    runtime: docker
+    dockerfilePath: ./php_bridge/Dockerfile
+    dockerContext: ./php_bridge
+    plan: free
     envVars:
       - key: INTERNAL_RELAY_SECRET
-        sync: false
-      - key: SMTP_HOST
-        sync: false
-      - key: SMTP_PORT
-        value: "587"
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_PASS
         sync: false
       - key: MAIL_FROM
         value: noreply@eims.local
