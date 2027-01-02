@@ -21,7 +21,7 @@ if (!is_array($data) || empty($data["to_email"])) {
 
 $type = $data["type"] ?? "auth_event";
 $to = filter_var($data["to_email"], FILTER_SANITIZE_EMAIL);
-$from = getenv("MAIL_FROM") ?: "noreply@eims.local";
+$from = getenv("MAIL_FROM") ?: "EIMS <onboarding@resend.dev>";
 
 if ($type === "email_verification") {
     $subject = "Verify Your EIMS Email Address";
@@ -40,13 +40,45 @@ if ($type === "email_verification") {
     $body = json_encode($data);
 }
 
-// Sends via PHP mail() when configured; logs safely for local/dev verification
-$sent = @mail($to, $subject, $body, "From: {$from}");
-error_log("[EIMS PHP RELAY] type={$type} to={$to} mail_sent=" . ($sent ? "1" : "0") . " payload=" . $rawBody);
+$apiKey = getenv("RESEND_API_KEY") ?: "";
+if ($apiKey === "") {
+    error_log("[EIMS PHP RELAY] RESEND_API_KEY is not set");
+    http_response_code(500);
+    echo json_encode(["ok" => false, "error" => "Email service not configured"]);
+    exit;
+}
+
+$payload = json_encode([
+    "from" => $from,
+    "to" => [$to],
+    "subject" => $subject,
+    "text" => $body,
+]);
+
+$ch = curl_init("https://api.resend.com/emails");
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    "Authorization: Bearer {$apiKey}",
+    "Content-Type: application/json",
+]);
+curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+
+$response = curl_exec($ch);
+$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$curlError = curl_error($ch);
+curl_close($ch);
+
+$sent = ($httpCode >= 200 && $httpCode < 300);
+
+error_log("[EIMS PHP RELAY] type={$type} to={$to} http={$httpCode} sent=" . ($sent ? "1" : "0") . " resp=" . $response . " err=" . $curlError);
 
 echo json_encode([
-    "ok" => true,
-    "relay" => "php",
+    "ok" => $sent,
+    "relay" => "resend",
     "type" => $type,
-    "mail_sent" => (bool)$sent
+    "mail_sent" => $sent,
+    "http_code" => $httpCode,
+    "resend_response" => json_decode($response, true),
 ]);
